@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ivančo's theorem on light edges of graphs on orientable surfaces"
+  description: >-
+    A Lean 4 / Mathlib formalization of J. Ivančo's extension of Kotzig's light edge theorem to
+    orientable surfaces, for finite simple graphs with combinatorial embeddings (rotation systems,
+    as in the registered entries Kuratowski's theorem and Kotzig's theorem on light edges). The
+    weight of an edge uv is deg u + deg v, and G embeds in the orientable surface of genus g when
+    some rotation system has Euler defect at most 2g. A graph of minimum degree at least three
+    that embeds in the orientable surface of genus g has an edge of weight at most
+    max(2g + 13, 4g + 7), i.e. at most 2g + 13 for g ≤ 3 and at most 4g + 7 for g ≥ 3 (ivanco,
+    ivanco_of_le_three, ivanco_of_three_le); if moreover it is triangle-free, it has an edge of
+    weight at most 8 for g = 0 and at most 4g + 5 for g ≥ 1 (ivanco_triangleFree_planar,
+    ivanco_triangleFree). Five statements. The case g = 0 of the first is Kotzig's theorem,
+    imported from PALOMAR-2026-11-01-000023; the cases g ≥ 1 are proved by a new discharging
+    argument on the rotation system.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C10", "05C07"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "The weight of a graph"
+    authors:
+      - "Jaroslav Ivančo"
+    type: "paper"
+    location: >-
+      Fourth Czechoslovakian Symposium on Combinatorics, Graphs and Complexity (Prachatice, 1990),
+      Ann. Discrete Math. 51, North-Holland, Amsterdam, 1992, 113–116 (MR 1206252).
+    relationship: "formalizes"
+    note: >-
+      The statements are formalized as quoted in Jendroľ–Tuhárský 2006 (Theorems 1 and 3 there);
+      the original paper was not accessible to the formalizer. The proof is not Ivančo's: for
+      g ≥ 1 it is a discharging argument on the rotation system written for this formalization,
+      and for g = 0 Kotzig's theorem is used. The sharpness claims are not formalized. The
+      formalization is by a different author; the article's author was not involved.
+    license: "all rights reserved"
+    author_endorsement: "not-contacted"
+  - title: "A Kotzig type theorem for non-orientable surfaces"
+    authors:
+      - "Stanislav Jendroľ"
+      - "Milan Tuhárský"
+    type: "paper"
+    location: "Math. Slovaca 56 (2006), no. 3, 245–253 (DML-CZ 130967): Theorems 1 and 3 (Ivančo's results), Section 6."
+    relationship: "background"
+    note: >-
+      Source of the exact statements (minimum degree at least three, embeddable in the orientable
+      surface of genus g; bounds 2g + 13 for 0 ≤ g ≤ 3 and 4g + 7 for g ≥ 3; for triangle-free
+      graphs 8 for g = 0 and 4g + 5 for g ≥ 1). Their non-orientable Theorems 2 and 4 are not
+      formalized.
+    license: "all rights reserved"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-01-000023 (jtraverso/kotzig-light-edges @ ccf55b1)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency: Kotzig.kotzig_borodin (the case g = 0), the counting lemmas
+      Kotzig.sum_inv_card_cls, Kotzig.sum_avg_cls, Kotzig.card_add_card_le_of_not,
+      Kotzig.exists_pow_eq_self and the transfer Kotzig.take.
+  - id: "PALOMAR-2026-10-15-000018 (jtraverso/kuratowski @ 696ec89)"
+    relationship: "builds-on"
+    note: >-
+      Transitive dependency. The definitions numClasses to IsRotationSystem are those of its
+      Challenge (shared with the Kotzig entry); its library supplies rotation systems, the Euler
+      defect, eulerDefect_nonneg and the edge and dart counts.
+
+status:
+  scope: >-
+    The five statements are proved for every finite simple graph and every genus. Not formalized:
+    the sharpness of the bounds, the non-orientable analogues of Jendroľ–Tuhárský, and the
+    correspondence between rotation systems and topological embeddings (rotation principle;
+    Battle–Harary–Kodama–Youngs for disconnected graphs).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Located the statement in the literature, designed the discharging argument for genus
+        g ≥ 1, wrote the Lean development (Ivanco/), the Challenge/Solution pair and the packaging
+        under the author's direction. Checked with a local build, #print axioms and a comparison
+        of the elaborated Challenge and Solution statements and definitions (pp.all) (Lean
+        v4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified: no
+    sorry, axioms limited to propext, Classical.choice and Quot.sound, identical elaborated
+    statements and definitions in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    Graphs are Mathlib SimpleGraphs on a finite (nonempty) vertex type. "Embeddable in the
+    orientable surface of genus g" is the existence of a rotation system of Euler defect at most
+    2g (the defect is twice the sum of the genera of the components); this is equivalent to a
+    topological embedding by the rotation principle and Battle–Harary–Kodama–Youngs, which are
+    not formalized. Since the bounds increase with g, "at most 2g" covers every graph of genus at
+    most g. The combined statement uses max(2g + 13, 4g + 7), which equals the source's case
+    distinction (both give 19 at g = 3).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent checked
+    the statements against the sources and on small cases (g = 0 gives Kotzig's 13 and the
+    planar triangle-free 8; the toroidal K_7 has weight 12 ≤ 15 and K_{3,3} weight 6 ≤ 9; the
+    empty vertex type is excluded since there is no edge). No independent human review of the
+    formalization has been performed.
+
+alignment:
+  namespace: "IvancoTheorem"
+  statements:
+    - {source: "Ivančo 1992 (Jendroľ–Tuhárský Thm 1), combined bound", lean: "IvancoTheorem.ivanco", module: "IvancoChallenge", status: "proved"}
+    - {source: "Ivančo 1992, w ≤ 2g + 13 for 0 ≤ g ≤ 3", lean: "IvancoTheorem.ivanco_of_le_three", module: "IvancoChallenge", status: "proved"}
+    - {source: "Ivančo 1992, w ≤ 4g + 7 for g ≥ 3", lean: "IvancoTheorem.ivanco_of_three_le", module: "IvancoChallenge", status: "proved"}
+    - {source: "Ivančo (Jendroľ–Tuhárský Thm 3), triangle-free, g = 0: w ≤ 8", lean: "IvancoTheorem.ivanco_triangleFree_planar", module: "IvancoChallenge", status: "proved"}
+    - {source: "Ivančo (Jendroľ–Tuhárský Thm 3), triangle-free, g ≥ 1: w ≤ 4g + 5", lean: "IvancoTheorem.ivanco_triangleFree", module: "IvancoChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "IvancoChallenge",
+  "solution_module": "IvancoSolution",
+  "theorem_names": [
+    "IvancoTheorem.ivanco",
+    "IvancoTheorem.ivanco_of_le_three",
+    "IvancoTheorem.ivanco_of_three_le",
+    "IvancoTheorem.ivanco_triangleFree_planar",
+    "IvancoTheorem.ivanco_triangleFree"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
