@@ -1,0 +1,30 @@
+name = "ivanco_light_edges"
+version = "0.1.0"
+defaultTargets = ["Ivanco", "IvancoChallenge", "IvancoSolution"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "kotzig"
+git = "https://github.com/jtraverso/kotzig-light-edges"
+rev = "ccf55b1b968743ee5952ef4c9d78c88520f86bc2"
+
+[[lean_lib]]
+name = "Ivanco"
+globs = ["Ivanco.+"]
+
+[[lean_lib]]
+name = "IvancoChallenge"
+roots = ["IvancoChallenge"]
+
+[[lean_lib]]
+name = "IvancoSolution"
+roots = ["IvancoSolution"]
